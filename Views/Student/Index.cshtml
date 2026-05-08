@@ -1,0 +1,202 @@
+@{
+    ViewData["Title"] = "Đăng ký chuyên ngành";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng ký chuyên ngành</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: #eef2f7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 16px;
+        }
+
+        .school-tag {
+            font-size: 12px;
+            font-weight: 500;
+            color: #1a56db;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 20px;
+            padding: 5px 14px;
+            margin-bottom: 20px;
+            letter-spacing: 0.02em;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 44px 40px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04), 0 16px 48px rgba(0,0,0,0.09);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            background: #1a56db;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .icon-box svg {
+            width: 24px; height: 24px;
+            fill: none; stroke: #fff;
+            stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+        }
+
+        .card-title { font-size: 20px; font-weight: 600; color: #111827; }
+        .card-sub { font-size: 12.5px; color: #9ca3af; margin-top: 2px; }
+
+        .form-group { margin-bottom: 16px; }
+
+        label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: #6b7280;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: #111827;
+            background: #f9fafb;
+            outline: none;
+            transition: all 0.18s;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #1a56db;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(26,86,219,0.1);
+        }
+
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 38px;
+            cursor: pointer;
+        }
+
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+        .divider { height: 1px; background: #f3f4f6; margin: 22px 0; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 13px;
+            background: #1a56db;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            cursor: pointer;
+            letter-spacing: 0.01em;
+            transition: background 0.18s, transform 0.1s;
+        }
+
+        .btn-submit:hover { background: #1648c0; }
+        .btn-submit:active { transform: scale(0.98); }
+
+        .nganh-pills {
+            display: flex; gap: 6px; flex-wrap: wrap; margin-top: 18px;
+        }
+
+        .pill {
+            font-size: 11px; font-weight: 500;
+            padding: 3px 10px; border-radius: 20px;
+            background: #f3f4f6; color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <div class="school-tag">Khoa ATTT — Hệ thống đăng ký chuyên ngành</div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="icon-box">
+                <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div>
+                <div class="card-title">Đăng ký chuyên ngành</div>
+                <div class="card-sub">Vui lòng điền đầy đủ thông tin bên dưới</div>
+            </div>
+        </div>
+
+        <form method="post" asp-action="ShowKQ">
+            <div class="row-2">
+                <div class="form-group">
+                    <label for="MSSV">Mã số sinh viên</label>
+                    <input type="text" id="MSSV" name="MSSV" placeholder="VD: 2251012345" required />
+                </div>
+                <div class="form-group">
+                    <label for="DiemTB">Điểm trung bình</label>
+                    <input type="number" step="0.1" min="0" max="10" id="DiemTB" name="DiemTB" placeholder="0.0 – 10.0" required />
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="HoTen">Họ và tên</label>
+                <input type="text" id="HoTen" name="HoTen" placeholder="Nhập họ tên đầy đủ" required />
+            </div>
+            <div class="form-group">
+                <label for="ChuyenNganh">Chuyên ngành</label>
+                <select id="ChuyenNganh" name="ChuyenNganh">
+                    <option value="CNPM">CNPM – Công nghệ phần mềm</option>
+                    <option value="HTTT">HTTT – Hệ thống thông tin</option>
+                    <option value="ANM">ANM – An ninh mạng</option>
+                    <option value="TTNT">TTNT – Trí tuệ nhân tạo</option>
+                    <option value="MMT">MMT – Mạng máy tính</option>
+                </select>
+            </div>
+            <div class="divider"></div>
+            <button type="submit" class="btn-submit">Đăng ký ngay →</button>
+        </form>
+
+        <div class="nganh-pills">
+            <span class="pill">CNPM</span>
+            <span class="pill">HTTT</span>
+            <span class="pill">ANM</span>
+            <span class="pill">TTNT</span>
+            <span class="pill">MMT</span>
+        </div>
+    </div>
+</body>
+</html>

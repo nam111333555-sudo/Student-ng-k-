@@ -1,0 +1,171 @@
+@{
+    ViewData["Title"] = "Kết quả đăng ký";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kết quả đăng ký</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: #eef2f7;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 16px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 44px 40px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04), 0 16px 48px rgba(0,0,0,0.09);
+        }
+
+        .success-icon {
+            width: 56px; height: 56px;
+            background: #ecfdf5;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .success-icon svg {
+            width: 28px; height: 28px;
+            fill: none; stroke: #059669;
+            stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+        }
+
+        h2 { font-size: 20px; font-weight: 600; color: #111827; margin-bottom: 6px; }
+        .subtitle { font-size: 13px; color: #9ca3af; margin-bottom: 28px; }
+
+        .info-block {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 13.5px;
+        }
+
+        .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .info-row:first-child { padding-top: 0; }
+
+        .info-key { color: #9ca3af; font-weight: 400; }
+        .info-val { color: #111827; font-weight: 500; text-align: right; }
+
+        .nganh-badge {
+            font-size: 12px; font-weight: 600;
+            padding: 4px 12px; border-radius: 20px;
+            background: #eff6ff; color: #1a56db;
+            border: 1px solid #dbeafe;
+        }
+
+        .thank-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 16px;
+            font-size: 13.5px;
+            color: #065f46;
+            line-height: 1.6;
+        }
+
+        .count-box {
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .count-num {
+            font-size: 36px; font-weight: 600; color: #1a56db; line-height: 1;
+        }
+
+        .count-label { font-size: 13px; color: #3b82f6; line-height: 1.5; }
+
+        .btn-back {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            color: #374151;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.18s;
+        }
+
+        .btn-back:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="success-icon">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2>Đăng ký thành công!</h2>
+        <p class="subtitle">Thông tin của bạn đã được ghi nhận</p>
+
+        <div class="info-block">
+            <div class="info-row">
+                <span class="info-key">Mã số sinh viên</span>
+                <span class="info-val">@ViewBag.MSSV</span>
+            </div>
+            <div class="info-row">
+                <span class="info-key">Họ và tên</span>
+                <span class="info-val">@ViewBag.HoTen</span>
+            </div>
+            <div class="info-row">
+                <span class="info-key">Chuyên ngành</span>
+                <span class="info-val"><span class="nganh-badge">@ViewBag.ChuyenNganh</span></span>
+            </div>
+        </div>
+
+        <div class="thank-box">
+            Cảm ơn bạn <strong>@ViewBag.MSSV</strong> – <strong>@ViewBag.HoTen</strong> đã đăng ký chuyên ngành <strong>@ViewBag.ChuyenNganh</strong>.
+        </div>
+
+        <div class="count-box">
+            <div class="count-num">@ViewBag.SameMajorCount</div>
+            <div class="count-label">Số lượng sinh viên đã đăng ký<br />cùng ngành học với bạn</div>
+        </div>
+
+        <a asp-action="Index" class="btn-back">
+            ← Quay lại trang đăng ký
+        </a>
+    </div>
+</body>
+</html>
